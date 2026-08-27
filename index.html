@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Milagrosa | Tu Papelería de Confianza en CDMX</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            pink: '#ff2a85',
+                            pinkDark: '#e01f70',
+                            pinkLight: '#fff0f6',
+                            purple: '#4f46e5',
+                            dark: '#0f172a',
+                            slate: '#334155',
+                            accentYellow: '#ffda56',
+                            accentCyan: '#06b6d4',
+                            lightBg: '#fafaf9'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Ajustes esenciales para compatibilidad con Google Sites Iframe */
+        html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            overflow-x: hidden !important;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ff2a85 0%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-grid-pattern {
+            background-size: 30px 30px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+        }
+
+        .pink-glow {
+            box-shadow: 0 10px 25px -5px rgba(255, 42, 133, 0.35);
+        }
+
+        .pink-glow-hover:hover {
+            box-shadow: 0 15px 30px -5px rgba(255, 42, 133, 0.45);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2.5px;
+            bottom: -4px;
+            left: 0;
+            background-color: #ff2a85;
+            border-radius: 99px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link.active::after, .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: #ff2a85;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="font-sans bg-brand-lightBg text-brand-dark antialiased selection:bg-brand-pink selection:text-white relative">
+
+    <!-- CINTILLO SUPERIOR -->
+    <div id="topBanner" class="bg-gradient-to-r from-brand-dark via-indigo-950 to-brand-dark text-white text-xs sm:text-sm py-2 px-4 text-center font-medium flex items-center justify-center gap-2 z-50 relative">
+        <span class="inline-flex items-center justify-center w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span>¡Más de 12 sucursales abiertas en la CDMX! Envíos exprés el mismo día.</span>
+        <button onclick="scrollToSection('sucursales')" class="underline hover:text-brand-pink ml-2 transition-colors font-bold cursor-pointer">Ver ubicaciones</button>
+    </div>
+
+    <!-- ENCABEZADO Y NAVEGACIÓN -->
+    <header id="mainHeader" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- LOGO -->
+            <a href="#hero" onclick="scrollToSection('hero')" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-pink to-purple-600 flex items-center justify-center text-white shadow-md transform group-hover:rotate-6 transition-transform">
+                    <i class="fa-solid fa-pencil text-xl"></i>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-2xl tracking-tight text-brand-dark flex items-center gap-1">
+                        <span class="text-brand-pink">La Milagrosa</span>
+                    </span>
+                    <span class="text-[10px] font-bold tracking-widest text-slate-400 uppercase block -mt-1">CDMX & Envíos</span>
+                </div>
+            </a>
+
+            <!-- NAVEGACIÓN ESCRITORIO -->
+            <nav class="hidden md:flex items-center space-x-8 font-medium text-slate-600 text-sm">
+                <a href="#hero" onclick="scrollToSection('hero')" class="nav-link active" data-section="hero">Inicio</a>
+                <a href="#destacados" onclick="scrollToSection('destacados')" class="nav-link" data-section="destacados">Categorías</a>
+                <a href="#catalogo" onclick="scrollToSection('catalogo')" class="nav-link" data-section="catalogo">Productos</a>
+                <a href="#sucursales" onclick="scrollToSection('sucursales')" class="nav-link" data-section="sucursales">Sucursales CDMX</a>
+                <a href="#mayoreo" onclick="scrollToSection('mayoreo')" class="nav-link" data-section="mayoreo">Mayoreo</a>
+            </nav>
+
+            <!-- BOTONES DE ACCIÓN -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <!-- Buscador -->
+                <button onclick="toggleSearchModal()" class="p-2 text-slate-500 hover:text-brand-pink transition-colors rounded-full hover:bg-slate-100 cursor-pointer" title="Buscar productos">
+                    <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                </button>
+
+                <!-- Carrito -->
+                <button onclick="toggleCartDrawer()" class="relative p-2 text-slate-500 hover:text-brand-pink transition-colors rounded-full hover:bg-slate-100 cursor-pointer" title="Ver Carrito">
+                    <i class="fa-solid fa-bag-shopping text-xl"></i>
+                    <span id="cartCount" class="absolute top-0 right-0 w-5 h-5 bg-brand-pink text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white">2</span>
+                </button>
+
+                <!-- CTA PRINCIPAL -->
+                <button onclick="openCheckoutModal()" class="bg-brand-pink hover:bg-brand-pinkDark text-white font-bold px-4 sm:px-6 py-2.5 rounded-full pink-glow pink-glow-hover transition-all duration-300 transform hover:-translate-y-0.5 flex items-center gap-2 text-xs sm:text-sm cursor-pointer">
+                    <span>Comprar Ahora</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+
+                <!-- Menú Móvil -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 text-slate-700 hover:text-brand-pink rounded-xl hover:bg-slate-100 transition-colors cursor-pointer" aria-label="Abrir Menú">
+                    <i class="fa-solid fa-bars text-xl" id="menuIcon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MENÚ MÓVIL DESPLEGABLE -->
+    <div id="mobileMenu" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300 md:hidden">
+        <div id="mobileMenuPanel" class="fixed top-0 right-0 w-4/5 max-w-sm h-full bg-white shadow-2xl p-6 flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-out">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-slate-100">
+                    <div class="flex items-center gap-2">
+                        <div class="w-9 h-9 rounded-xl bg-brand-pink text-white flex items-center justify-center text-base">
+                            <i class="fa-solid fa-pencil"></i>
+                        </div>
+                        <span class="font-display font-bold text-lg text-brand-dark">La Milagrosa</span>
+                    </div>
+                    <button onclick="toggleMobileMenu()" class="p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+
+                <nav class="py-6 space-y-2">
+                    <a href="#hero" onclick="navigateToSection('hero')" class="flex items-center gap-3 px-4 py-3 text-slate-700 hover:bg-brand-pinkLight hover:text-brand-pink font-semibold rounded-2xl transition-colors">
+                        <i class="fa-solid fa-house text-brand-pink w-5"></i>
+                        <span>Inicio</span>
+                    </a>
+                    <a href="#destacados" onclick="navigateToSection('destacados')" class="flex items-center gap-3 px-4 py-3 text-slate-700 hover:bg-brand-pinkLight hover:text-brand-pink font-semibold rounded-2xl transition-colors">
+                        <i class="fa-solid fa-layer-group text-purple-600 w-5"></i>
+                        <span>Categorías Principales</span>
+                    </a>
+                    <a href="#catalogo" onclick="navigateToSection('catalogo')" class="flex items-center gap-3 px-4 py-3 text-slate-700 hover:bg-brand-pinkLight hover:text-brand-pink font-semibold rounded-2xl transition-colors">
+                        <i class="fa-solid fa-store text-amber-500 w-5"></i>
+                        <span>Catálogo Escolar y Oficina</span>
+                    </a>
+                    <a href="#sucursales" onclick="navigateToSection('sucursales')" class="flex items-center gap-3 px-4 py-3 text-slate-700 hover:bg-brand-pinkLight hover:text-brand-pink font-semibold rounded-2xl transition-colors">
+                        <i class="fa-solid fa-location-dot text-emerald-500 w-5"></i>
+                        <span>Sucursales CDMX</span>
+                    </a>
+                    <a href="#mayoreo" onclick="navigateToSection('mayoreo')" class="flex items-center gap-3 px-4 py-3 text-slate-700 hover:bg-brand-pinkLight hover:text-brand-pink font-semibold rounded-2xl transition-colors">
+                        <i class="fa-solid fa-boxes-packing text-cyan-600 w-5"></i>
+                        <span>Cotizaciones Mayoreo</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="space-y-3 pt-6 border-t border-slate-100">
+                <button onclick="openCheckoutModal()" class="w-full bg-brand-pink hover:bg-brand-pinkDark text-white font-bold py-3.5 rounded-2xl text-sm transition-colors flex items-center justify-center gap-2 pink-glow">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>Ir a Pagar / Checkout</span>
+                </button>
+                <a href="https://api.whatsapp.com/send?text=Hola%20La%20Milagrosa" target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-500 text-white font-bold py-3 rounded-2xl text-xs flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Contactar por WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN HERO -->
+    <section id="hero" class="relative overflow-hidden bg-grid-pattern pt-10 pb-16 md:pt-16 md:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-brand-pinkLight border border-brand-pink/20 px-4 py-1.5 rounded-full text-brand-pink font-semibold text-xs sm:text-sm shadow-sm">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>La red de papelerías más completa de CDMX</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-dark tracking-tight leading-[1.15]">
+                        Todo para tu creatividad, <span class="gradient-text">escuela y oficina</span> cerca de ti.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        En <strong class="text-brand-dark">La Milagrosa</strong> disponemos de un inventario completo de artículos escolares, papelería Kawaii, útiles de oficina y material de arte profesional en la Ciudad de México.
+                    </p>
+
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <button onclick="openCheckoutModal()" class="w-full sm:w-auto bg-brand-pink hover:bg-brand-pinkDark text-white text-base font-bold px-8 py-4 rounded-2xl pink-glow pink-glow-hover transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-3 cursor-pointer">
+                            <span>Comprar Ahora</span>
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </button>
+                        <button onclick="scrollToSection('sucursales')" class="w-full sm:w-auto bg-white hover:bg-slate-50 text-brand-dark border-2 border-slate-200 font-bold px-7 py-4 rounded-2xl transition-all duration-300 flex items-center justify-center gap-2 hover:border-brand-pink cursor-pointer">
+                            <i class="fa-solid fa-store text-brand-pink"></i>
+                            <span>Ver Sucursales CDMX</span>
+                        </button>
+                    </div>
+
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slate-200/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display font-extrabold text-2xl text-brand-dark">+15,000</p>
+                            <p class="text-xs text-slate-500 font-medium">Productos en stock</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-2xl text-brand-dark">12+</p>
+                            <p class="text-xs text-slate-500 font-medium">Sucursales CDMX</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-2xl text-brand-dark">4.9 ★</p>
+                            <p class="text-xs text-slate-500 font-medium">+20k Clientes felices</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="relative z-10 bg-white p-6 sm:p-8 rounded-3xl shadow-2xl border border-slate-100 overflow-hidden">
+                            <div class="flex justify-between items-center mb-6">
+                                <span class="bg-amber-100 text-amber-800 font-bold text-xs px-3 py-1 rounded-full flex items-center gap-1.5">
+                                    <i class="fa-solid fa-fire text-amber-500"></i> Tendencia CDMX
+                                </span>
+                                <span class="text-xs font-semibold text-slate-400">La Milagrosa®</span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 mb-6">
+                                <div class="bg-pink-50 p-4 rounded-2xl border border-pink-100 text-center flex flex-col items-center group hover:scale-105 transition-transform cursor-pointer" onclick="addToCart('Marca Textos Pastel', 89)">
+                                    <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-brand-pink shadow-sm mb-2 text-2xl">
+                                        <i class="fa-solid fa-highlighter"></i>
+                                    </div>
+                                    <span class="font-bold text-xs text-slate-700">Marca Textos Pastel</span>
+                                    <span class="text-[11px] font-extrabold text-brand-pink">$89 MXN</span>
+                                </div>
+                                <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-100 text-center flex flex-col items-center group hover:scale-105 transition-transform cursor-pointer" onclick="addToCart('Cuadernos Italianos', 145)">
+                                    <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-indigo-600 shadow-sm mb-2 text-2xl">
+                                        <i class="fa-solid fa-book-bookmark"></i>
+                                    </div>
+                                    <span class="font-bold text-xs text-slate-700">Cuadernos Italianos</span>
+                                    <span class="text-[11px] font-extrabold text-indigo-600">$145 MXN</span>
+                                </div>
+                                <div class="bg-teal-50 p-4 rounded-2xl border border-teal-100 text-center flex flex-col items-center group hover:scale-105 transition-transform cursor-pointer" onclick="addToCart('Acuarelas Pro', 210)">
+                                    <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-teal-600 shadow-sm mb-2 text-2xl">
+                                        <i class="fa-solid fa-palette"></i>
+                                    </div>
+                                    <span class="font-bold text-xs text-slate-700">Acuarelas Pro</span>
+                                    <span class="text-[11px] font-extrabold text-teal-600">$210 MXN</span>
+                                </div>
+                                <div class="bg-amber-50 p-4 rounded-2xl border border-amber-100 text-center flex flex-col items-center group hover:scale-105 transition-transform cursor-pointer" onclick="addToCart('Plumas Gel Kawaii', 45)">
+                                    <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-amber-600 shadow-sm mb-2 text-2xl">
+                                        <i class="fa-solid fa-pen-nib"></i>
+                                    </div>
+                                    <span class="font-bold text-xs text-slate-700">Plumas Gel Kawaii</span>
+                                    <span class="text-[11px] font-extrabold text-amber-600">$45 MXN</span>
+                                </div>
+                            </div>
+
+                            <button onclick="openCheckoutModal('Kit Escolar / Oficina')" class="w-full py-3 bg-slate-900 hover:bg-brand-pink text-white font-bold rounded-xl text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-bolt text-brand-accentYellow"></i>
+                                <span>Ver Kit Escolar / Oficina 2026</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DESTACADOS -->
+    <section id="destacados" class="py-20 bg-brand-lightBg border-t border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-brand-pink font-extrabold text-xs uppercase tracking-widest bg-brand-pinkLight px-3 py-1 rounded-full">Lo más destacado</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-dark">
+                    Explora Nuestras Colecciones Principales
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Diseñadas para facilitar tus compras escolares y de oficina con la garantía y calidad de La Milagrosa.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- CARD 1: MÁS COMPRADOS -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group relative overflow-hidden">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl shadow-inner group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-fire"></i>
+                            </div>
+                            <span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-3 py-1 rounded-full">Top Ventas</span>
+                        </div>
+
+                        <h3 class="font-display text-xl font-bold text-brand-dark mb-3">
+                            Productos Más Comprados
+                        </h3>
+                        <p class="text-slate-600 text-sm mb-6 leading-relaxed">
+                            Los indispensables para el ciclo escolar y la oficina: cuadernos profesionales, plumas de gel de alta precisión y plumones pastel.
+                        </p>
+
+                        <ul class="space-y-2.5 mb-8 text-xs font-semibold text-slate-700">
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-amber-500"></i>
+                                <span>Cuadernos Norma & Scribe profesionales</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-amber-500"></i>
+                                <span>Set Plumones Stabilo Boss Pastel x8</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-amber-500"></i>
+                                <span>Plumas Pilot G2 & Pentel EnerGel</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openCheckoutModal('Productos Más Comprados')" class="w-full py-3.5 bg-brand-pink hover:bg-brand-pinkDark text-white font-bold rounded-2xl text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Ver Más Vendidos</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- CARD 2: CON DESCUENTO -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group relative overflow-hidden ring-2 ring-brand-pink/20">
+                    <div class="absolute top-0 right-0 bg-brand-pink text-white text-[10px] font-bold uppercase tracking-wider px-4 py-1.5 rounded-bl-2xl">
+                        Ahorro Especial
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-pink-100 text-brand-pink flex items-center justify-center text-2xl shadow-inner group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-tags"></i>
+                            </div>
+                            <span class="bg-pink-100 text-brand-pink text-[11px] font-bold px-3 py-1 rounded-full mt-2">Hasta 40% OFF</span>
+                        </div>
+
+                        <h3 class="font-display text-xl font-bold text-brand-dark mb-3">
+                            Productos con Descuento
+                        </h3>
+                        <p class="text-slate-600 text-sm mb-6 leading-relaxed">
+                            Aprovecha nuestras promociones semanales en paquetes de hojas blancas, organizadores de escritorio y kits escolares.
+                        </p>
+
+                        <ul class="space-y-2.5 mb-8 text-xs font-semibold text-slate-700">
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-brand-pink"></i>
+                                <span>Caja Hoja Carta 5000 pzas (30% Descuento)</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-brand-pink"></i>
+                                <span>Kits Dibujo Técnico & Arte Profesional</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-brand-pink"></i>
+                                <span>Calculadoras Científicas Casio</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openCheckoutModal('Productos con Descuento')" class="w-full py-3.5 bg-brand-pink hover:bg-brand-pinkDark text-white font-bold rounded-2xl text-sm transition-all pink-glow flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Aprovechar Ofertas</span>
+                        <i class="fa-solid fa-percent text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- CARD 3: PRODUCTOS NUEVOS -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group relative overflow-hidden">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl shadow-inner group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-sparkles"></i>
+                            </div>
+                            <span class="bg-purple-100 text-purple-800 text-[11px] font-bold px-3 py-1 rounded-full">Recién Llegado</span>
+                        </div>
+
+                        <h3 class="font-display text-xl font-bold text-brand-dark mb-3">
+                            Productos Nuevos
+                        </h3>
+                        <p class="text-slate-600 text-sm mb-6 leading-relaxed">
+                            Descubre la nueva línea Kawaii importada, agendas 2026, planners y material ergonómico de oficina.
+                        </p>
+
+                        <ul class="space-y-2.5 mb-8 text-xs font-semibold text-slate-700">
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-purple-500"></i>
+                                <span>Agendas Atemporales & Bullet Journals</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-purple-500"></i>
+                                <span>Washi Tapes & Stickers Kawaii Japoneses</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-purple-500"></i>
+                                <span>Lámparas LED Flexibles para Escritorio</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openCheckoutModal('Productos Nuevos')" class="w-full py-3.5 bg-brand-pink hover:bg-brand-pinkDark text-white font-bold rounded-2xl text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Explorar Novedades</span>
+                        <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CATÁLOGO -->
+    <section id="catalogo" class="py-16 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-brand-pink font-bold text-xs uppercase tracking-wider">Catálogo Rápido</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-brand-dark">Los Favoritos de la CDMX</h2>
+                </div>
+                <div class="flex flex-wrap gap-2" id="filterTabs">
+                    <button onclick="filterProducts('todos', this)" class="filter-btn active px-4 py-2 text-xs font-bold rounded-xl bg-brand-pink text-white transition-all cursor-pointer">Todos</button>
+                    <button onclick="filterProducts('escolar', this)" class="filter-btn px-4 py-2 text-xs font-bold rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer">Escolar</button>
+                    <button onclick="filterProducts('oficina', this)" class="filter-btn px-4 py-2 text-xs font-bold rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer">Oficina</button>
+                    <button onclick="filterProducts('arte', this)" class="filter-btn px-4 py-2 text-xs font-bold rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer">Arte y Diseño</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6" id="productGrid">
+                <div class="product-card escolar bg-slate-50 rounded-2xl p-4 border border-slate-200/60 hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-36 bg-white rounded-xl mb-3 flex items-center justify-center text-slate-400 text-4xl relative overflow-hidden">
+                            <i class="fa-solid fa-note-sticky text-brand-pink"></i>
+                            <span class="absolute top-2 left-2 bg-pink-100 text-brand-pink text-[10px] font-bold px-2 py-0.5 rounded">Popular</span>
+                        </div>
+                        <h3 class="font-bold text-sm text-slate-800">Set Sticky Notes Pastel</h3>
+                        <p class="text-xs text-slate-500 mb-2">Bloc de notas adhesivas 400 hojas</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-200/60">
+                        <span class="font-extrabold text-brand-dark text-sm">$65 MXN</span>
+                        <button onclick="addToCart('Set Sticky Notes Pastel', 65)" class="w-8 h-8 rounded-full bg-brand-pink text-white flex items-center justify-center hover:bg-brand-pinkDark transition-colors cursor-pointer" title="Añadir al carrito">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card oficina bg-slate-50 rounded-2xl p-4 border border-slate-200/60 hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-36 bg-white rounded-xl mb-3 flex items-center justify-center text-slate-400 text-4xl relative overflow-hidden">
+                            <i class="fa-solid fa-stapler text-indigo-500"></i>
+                            <span class="absolute top-2 left-2 bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded">15% OFF</span>
+                        </div>
+                        <h3 class="font-bold text-sm text-slate-800">Engrapadora Uso Rudo</h3>
+                        <p class="text-xs text-slate-500 mb-2">Capacidad para 50 hojas + grapas</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-200/60">
+                        <div>
+                            <span class="font-extrabold text-brand-dark text-sm">$170 MXN</span>
+                            <span class="text-[10px] text-slate-400 line-through ml-1">$200</span>
+                        </div>
+                        <button onclick="addToCart('Engrapadora Uso Rudo', 170)" class="w-8 h-8 rounded-full bg-brand-pink text-white flex items-center justify-center hover:bg-brand-pinkDark transition-colors cursor-pointer" title="Añadir al carrito">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card arte bg-slate-50 rounded-2xl p-4 border border-slate-200/60 hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-36 bg-white rounded-xl mb-3 flex items-center justify-center text-slate-400 text-4xl relative overflow-hidden">
+                            <i class="fa-solid fa-paint-brush text-purple-500"></i>
+                            <span class="absolute top-2 left-2 bg-purple-100 text-purple-800 text-[10px] font-bold px-2 py-0.5 rounded">Nuevo</span>
+                        </div>
+                        <h3 class="font-bold text-sm text-slate-800">Set Pinceles Acuarela x12</h3>
+                        <p class="text-xs text-slate-500 mb-2">Cerdas sintéticas de alta precisión</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-200/60">
+                        <span class="font-extrabold text-brand-dark text-sm">$230 MXN</span>
+                        <button onclick="addToCart('Set Pinceles Acuarela', 230)" class="w-8 h-8 rounded-full bg-brand-pink text-white flex items-center justify-center hover:bg-brand-pinkDark transition-colors cursor-pointer" title="Añadir al carrito">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card escolar bg-slate-50 rounded-2xl p-4 border border-slate-200/60 hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-36 bg-white rounded-xl mb-3 flex items-center justify-center text-slate-400 text-4xl relative overflow-hidden">
+                            <i class="fa-solid fa-pen-ruler text-teal-500"></i>
+                        </div>
+                        <h3 class="font-bold text-sm text-slate-800">Juego de Geometría Flexible</h3>
+                        <p class="text-xs text-slate-500 mb-2">Inastillable, ideal para estudiantes</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-200/60">
+                        <span class="font-extrabold text-brand-dark text-sm">$55 MXN</span>
+                        <button onclick="addToCart('Juego de Geometría', 55)" class="w-8 h-8 rounded-full bg-brand-pink text-white flex items-center justify-center hover:bg-brand-pinkDark transition-colors cursor-pointer" title="Añadir al carrito">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN SUCURSALES -->
+    <section id="sucursales" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-brand-pink font-bold text-xs uppercase tracking-widest bg-brand-pink/10 px-3 py-1 rounded-full border border-brand-pink/30">Red de Tiendas</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-3">Sucursales en la CDMX</h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-xl">
+                        Encuentra la sucursal de La Milagrosa más cercana. ¡Todas las tiendas ofrecen impresiones, fotocopias y entrega local!
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-2 bg-slate-800 p-1.5 rounded-2xl border border-slate-700">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400 pl-3"></i>
+                    <input type="text" id="branchSearch" onkeyup="filterBranches()" placeholder="Buscar por alcaldía o colonia..." class="bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none py-1.5 px-2 w-full md:w-60">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="branchesGrid">
+                
+                <div class="branch-card bg-slate-800/80 border border-slate-700 p-6 rounded-3xl hover:border-brand-pink transition-all">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="text-[10px] font-bold text-brand-pink bg-brand-pink/10 px-2.5 py-1 rounded-full uppercase">Cuauhtémoc</span>
+                            <h3 class="font-bold text-lg text-white mt-2">Centro Histórico</h3>
+                        </div>
+                        <span class="text-xs bg-emerald-500/20 text-emerald-400 font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Abierto
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-300 mb-4 flex items-start gap-2">
+                        <i class="fa-solid fa-location-dot text-brand-pink mt-0.5"></i>
+                        <span>Av. República del Salvador 84, Centro Histórico, CDMX.</span>
+                    </p>
+                    <p class="text-xs text-slate-400 mb-6 flex items-center gap-2">
+                        <i class="fa-regular fa-clock text-slate-500"></i>
+                        <span>Lun - Sáb: 8:00 AM - 8:00 PM</span>
+                    </p>
+                    <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-700/80">
+                        <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-300 hover:text-white flex items-center gap-1 font-semibold">
+                            <i class="fa-solid fa-diamond-turn-right text-brand-pink"></i> Cómo llegar
+                        </a>
+                        <button onclick="openBranchDetails('Centro Histórico')" class="text-xs bg-brand-pink hover:bg-brand-pinkDark text-white px-4 py-2 rounded-xl font-bold transition-colors cursor-pointer">
+                            Ver Detalles
+                        </button>
+                    </div>
+                </div>
+
+                <div class="branch-card bg-slate-800/80 border border-slate-700 p-6 rounded-3xl hover:border-brand-pink transition-all">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="text-[10px] font-bold text-brand-pink bg-brand-pink/10 px-2.5 py-1 rounded-full uppercase">Coyoacán</span>
+                            <h3 class="font-bold text-lg text-white mt-2">Coyoacán Centro</h3>
+                        </div>
+                        <span class="text-xs bg-emerald-500/20 text-emerald-400 font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Abierto
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-300 mb-4 flex items-start gap-2">
+                        <i class="fa-solid fa-location-dot text-brand-pink mt-0.5"></i>
+                        <span>Av. Hidalgo 120, Del Carmen, Coyoacán, CDMX.</span>
+                    </p>
+                    <p class="text-xs text-slate-400 mb-6 flex items-center gap-2">
+                        <i class="fa-regular fa-clock text-slate-500"></i>
+                        <span>Lun - Sáb: 8:30 AM - 8:30 PM</span>
+                    </p>
+                    <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-700/80">
+                        <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-300 hover:text-white flex items-center gap-1 font-semibold">
+                            <i class="fa-solid fa-diamond-turn-right text-brand-pink"></i> Cómo llegar
+                        </a>
+                        <button onclick="openBranchDetails('Coyoacán')" class="text-xs bg-brand-pink hover:bg-brand-pinkDark text-white px-4 py-2 rounded-xl font-bold transition-colors cursor-pointer">
+                            Ver Detalles
+                        </button>
+                    </div>
+                </div>
+
+                <div class="branch-card bg-slate-800/80 border border-slate-700 p-6 rounded-3xl hover:border-brand-pink transition-all">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="text-[10px] font-bold text-brand-pink bg-brand-pink/10 px-2.5 py-1 rounded-full uppercase">Miguel Hidalgo</span>
+                            <h3 class="font-bold text-lg text-white mt-2">Polanco / Anzures</h3>
+                        </div>
+                        <span class="text-xs bg-emerald-500/20 text-emerald-400 font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Abierto
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-300 mb-4 flex items-start gap-2">
+                        <i class="fa-solid fa-location-dot text-brand-pink mt-0.5"></i>
+                        <span>Calzada Mariano Escobedo 412, Polanco, CDMX.</span>
+                    </p>
+                    <p class="text-xs text-slate-400 mb-6 flex items-center gap-2">
+                        <i class="fa-regular fa-clock text-slate-500"></i>
+                        <span>Lun - Vie: 7:30 AM - 9:00 PM</span>
+                    </p>
+                    <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-700/80">
+                        <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-300 hover:text-white flex items-center gap-1 font-semibold">
+                            <i class="fa-solid fa-diamond-turn-right text-brand-pink"></i> Cómo llegar
+                        </a>
+                        <button onclick="openBranchDetails('Polanco')" class="text-xs bg-brand-pink hover:bg-brand-pinkDark text-white px-4 py-2 rounded-xl font-bold transition-colors cursor-pointer">
+                            Ver Detalles
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN MAYOREO -->
+    <section id="mayoreo" class="py-20 bg-gradient-to-br from-indigo-900 via-brand-dark to-slate-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <div class="lg:col-span-8 space-y-4">
+                    <span class="bg-brand-pink text-white font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Atención Institucional</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold">¿Necesitas surtir una Lista Escolar o de Oficina?</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Envíanos tu lista por WhatsApp o correo. Cotizamos en menos de 15 minutos con precios preferenciales de mayoreo y factura SAT inmediata.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-4 flex flex-col gap-3 justify-center">
+                    <button onclick="openQuoteModal()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 px-6 rounded-2xl shadow-lg transition-all flex items-center justify-center gap-3 text-base cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <span>Cotizar Lista por WhatsApp</span>
+                    </button>
+                    <button onclick="openCheckoutModal('Atención Mayoreo')" class="w-full bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold py-3.5 px-6 rounded-2xl transition-all text-sm flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-file-invoice text-brand-pink"></i>
+                        <span>Subir Archivo de Cotización</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+                <div class="lg:col-span-2 space-y-4">
+                    <a href="#hero" onclick="scrollToSection('hero')" class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-pink to-purple-600 flex items-center justify-center text-white shadow-md">
+                            <i class="fa-solid fa-pencil text-lg"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-2xl text-white">
+                            <span class="text-brand-pink">La Milagrosa</span>
+                        </span>
+                    </a>
+                    <p class="text-slate-400 text-xs leading-relaxed max-w-sm">
+                        Tu tienda preferida en la Ciudad de México. Surtimos calidad, creatividad y ahorro desde hace más de 25 años.
+                    </p>
+                </div>
+
+                <div>
+                    <p class="font-bold text-sm text-white mb-4 uppercase tracking-wider">Navegación</p>
+                    <ul class="space-y-2.5">
+                        <li><a href="#hero" onclick="scrollToSection('hero')" class="hover:text-brand-pink transition-colors">Inicio</a></li>
+                        <li><a href="#destacados" onclick="scrollToSection('destacados')" class="hover:text-brand-pink transition-colors">Destacados</a></li>
+                        <li><a href="#catalogo" onclick="scrollToSection('catalogo')" class="hover:text-brand-pink transition-colors">Catálogo</a></li>
+                        <li><a href="#sucursales" onclick="scrollToSection('sucursales')" class="hover:text-brand-pink transition-colors">Sucursales CDMX</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <p class="font-bold text-sm text-white mb-4 uppercase tracking-wider">Categorías</p>
+                    <ul class="space-y-2.5">
+                        <li><button onclick="openCheckoutModal('Útiles Escolares')" class="hover:text-brand-pink transition-colors cursor-pointer">Útiles Escolares</button></li>
+                        <li><button onclick="openCheckoutModal('Artículos de Oficina')" class="hover:text-brand-pink transition-colors cursor-pointer">Artículos de Oficina</button></li>
+                        <li><button onclick="openCheckoutModal('Artículos Kawaii')" class="hover:text-brand-pink transition-colors cursor-pointer">Kawaii & Arte</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <p class="font-bold text-sm text-white mb-4 uppercase tracking-wider">Boletín CDMX</p>
+                    <form onsubmit="handleSubscribe(event)" class="space-y-2">
+                        <input type="email" placeholder="Tu correo electrónico" required class="w-full bg-slate-900 border border-slate-800 rounded-xl py-2.5 px-3 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-brand-pink">
+                        <button type="submit" class="w-full bg-brand-pink hover:bg-brand-pinkDark text-white font-bold py-2.5 rounded-xl transition-colors cursor-pointer">
+                            Suscribirme
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800/80 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+                <p>© 2026 La Milagrosa S.A. de C.V. Todos los derechos reservados. Ciudad de México.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN VOLVER ARRIBA -->
+    <button id="backToTopBtn" onclick="scrollToSection('hero')" class="fixed bottom-6 right-6 w-12 h-12 rounded-full bg-slate-900 text-white shadow-2xl flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-brand-pink z-40 cursor-pointer" title="Volver arriba">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- MODAL DE CHECKOUT / PEDIDO -->
+    <div id="checkoutModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeCheckoutModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 text-xl cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-brand-pinkLight text-brand-pink flex items-center justify-center text-xl font-bold">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-extrabold text-xl text-brand-dark" id="modalTitle">Comprar Ahora</h3>
+                    <p class="text-xs text-slate-500">La Milagrosa CDMX - Pedido exprés</p>
+                </div>
+            </div>
+
+            <div class="space-y-4 mb-6">
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+                    <p class="font-bold text-xs text-slate-700 uppercase mb-2">Resumen de Selección:</p>
+                    <div id="modalCartList" class="space-y-2 text-xs">
+                        <div class="flex justify-between text-slate-700">
+                            <span>1x Kit de Marcadores Pastel Stabilo</span>
+                            <span class="font-bold">$89.00 MXN</span>
+                        </div>
+                        <div class="flex justify-between text-slate-700">
+                            <span>2x Cuaderno Profesional 100h</span>
+                            <span class="font-bold">$140.00 MXN</span>
+                        </div>
+                    </div>
+                    <div class="border-t border-slate-200 mt-3 pt-2 flex justify-between font-extrabold text-brand-dark text-sm">
+                        <span>Total estimado:</span>
+                        <span class="text-brand-pink" id="modalTotal">$229.00 MXN</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="branchSelect" class="block text-xs font-bold text-slate-700 mb-1">Selecciona Entrega o Sucursal:</label>
+                    <select id="branchSelect" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 font-medium focus:outline-none focus:border-brand-pink">
+                        <option>Envío exprés a Domicilio (CDMX - Recibe Hoy)</option>
+                        <option>Recoger en Sucursal Centro Histórico</option>
+                        <option>Recoger en Sucursal Coyoacán</option>
+                        <option>Recoger en Sucursal Polanco</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="phoneInput" class="block text-xs font-bold text-slate-700 mb-1">Teléfono WhatsApp para confirmación:</label>
+                    <input type="tel" id="phoneInput" placeholder="55 1234 5678" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 focus:outline-none focus:border-brand-pink">
+                </div>
+            </div>
+
+            <button onclick="processOrder()" class="w-full bg-brand-pink hover:bg-brand-pinkDark text-white font-bold py-3.5 rounded-2xl text-sm transition-all pink-glow flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-check"></i>
+                <span>Confirmar Pedido</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL BÚSQUEDA -->
+    <div id="searchModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-start justify-center pt-20 p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 relative shadow-2xl border border-slate-100">
+            <button onclick="toggleSearchModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 cursor-pointer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <h3 class="font-bold text-lg text-brand-dark mb-4">Buscador Rápido de Productos</h3>
+            <div class="relative mb-4">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400"></i>
+                <input type="text" id="searchInput" onkeyup="handleQuickSearch()" placeholder="Escribe lo que buscas (ej. plumones, cuadernos...)" class="w-full bg-slate-50 border border-slate-200 rounded-2xl py-3 pl-11 pr-4 text-xs sm:text-sm focus:outline-none focus:border-brand-pink">
+            </div>
+            <div id="searchResults" class="space-y-2 max-h-60 overflow-y-auto text-xs text-slate-600">
+                <p class="text-slate-400 text-center py-4">Comienza a escribir para ver recomendaciones...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DETALLES SUCURSAL -->
+    <div id="branchModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 relative shadow-2xl">
+            <button onclick="closeBranchModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 cursor-pointer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="text-center py-4">
+                <div class="w-16 h-16 rounded-full bg-brand-pinkLight text-brand-pink mx-auto flex items-center justify-center text-2xl mb-3">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+                <h3 class="font-bold text-xl text-brand-dark" id="branchModalName">Sucursal La Milagrosa</h3>
+                <p class="text-xs text-slate-500 mt-1">Servicios disponibles: Copias, Impresiones y Envíos Locales.</p>
+                <div class="mt-6 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-left space-y-2 text-xs">
+                    <p class="flex items-center gap-2 text-slate-700"><i class="fa-solid fa-phone text-brand-pink"></i> <span>Teléfono: 55 5555-0192</span></p>
+                    <p class="flex items-center gap-2 text-slate-700"><i class="fa-brands fa-whatsapp text-emerald-500"></i> <span>WhatsApp Directo Sucursal</span></p>
+                </div>
+                <button onclick="closeBranchModal()" class="w-full mt-6 bg-slate-900 text-white font-bold py-3 rounded-xl text-xs cursor-pointer">Cerrar Ventana</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN TOAST -->
+    <div id="toastNotification" class="fixed bottom-5 left-5 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border border-slate-700 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="w-8 h-8 rounded-full bg-brand-pink flex items-center justify-center text-xs">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+            <p class="font-bold text-xs" id="toastMessage">¡Producto añadido al carrito!</p>
+            <p class="text-[10px] text-slate-400">La Milagrosa CDMX</p>
+        </div>
+    </div>
+
+    <!-- SCRIPTS DE NAVEGACIÓN E INTERACCIÓN -->
+    <script>
+        let cartItemCount = 2;
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                const headerOffset = 80;
+                const elementPosition = el.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const menuPanel = document.getElementById('mobileMenuPanel');
+            const isHidden = menu.classList.contains('pointer-events-none');
+
+            if (isHidden) {
+                menu.classList.remove('opacity-0', 'pointer-events-none');
+                menuPanel.classList.remove('translate-x-full');
+            } else {
+                menu.classList.add('opacity-0', 'pointer-events-none');
+                menuPanel.classList.add('translate-x-full');
+            }
+        }
+
+        function navigateToSection(id) {
+            toggleMobileMenu();
+            setTimeout(() => {
+                scrollToSection(id);
+            }, 200);
+        }
+
+        window.addEventListener('scroll', () => {
+            const sections = ['hero', 'destacados', 'catalogo', 'sucursales', 'mayoreo'];
+            const navLinks = document.querySelectorAll('.nav-link');
+            const backToTopBtn = document.getElementById('backToTopBtn');
+
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+            }
+
+            let current = '';
+            sections.forEach(sectionId => {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    const sectionTop = section.offsetTop - 120;
+                    if (window.scrollY >= sectionTop) {
+                        current = sectionId;
+                    }
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-section') === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        function openCheckoutModal(categoryName) {
+            const modal = document.getElementById('checkoutModal');
+            const title = document.getElementById('modalTitle');
+            if (categoryName) {
+                title.innerText = 'Comprar: ' + categoryName;
+            } else {
+                title.innerText = 'Comprar Ahora';
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').classList.add('hidden');
+        }
+
+        function addToCart(productName, price) {
+            cartItemCount++;
+            document.getElementById('cartCount').innerText = cartItemCount;
+            showToast(`Añadiste "${productName}" ($${price} MXN)`);
+        }
+
+        function toggleCartDrawer() {
+            openCheckoutModal('Mi Carrito de Compras');
+        }
+
+        function toggleSearchModal() {
+            const searchModal = document.getElementById('searchModal');
+            searchModal.classList.toggle('hidden');
+            if (!searchModal.classList.contains('hidden')) {
+                document.getElementById('searchInput').focus();
+            }
+        }
+
+        function handleQuickSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const resultsContainer = document.getElementById('searchResults');
+            const items = [
+                { name: 'Set Sticky Notes Pastel', price: 65 },
+                { name: 'Engrapadora Uso Rudo', price: 170 },
+                { name: 'Set Pinceles Acuarela x12', price: 230 },
+                { name: 'Juego de Geometría Flexible', price: 55 },
+                { name: 'Cuadernos Profesionales Norma', price: 145 },
+                { name: 'Plumas Gel Kawaii', price: 45 }
+            ];
+
+            if (query.trim() === '') {
+                resultsContainer.innerHTML = '<p class="text-slate-400 text-center py-4">Comienza a escribir para ver recomendaciones...</p>';
+                return;
+            }
+
+            const matches = items.filter(i => i.name.toLowerCase().includes(query));
+            if (matches.length > 0) {
+                resultsContainer.innerHTML = matches.map(item => `
+                    <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl hover:bg-pink-50 transition-colors cursor-pointer" onclick="addToCart('${item.name}', ${item.price}); toggleSearchModal();">
+                        <span class="font-bold text-slate-800">${item.name}</span>
+                        <span class="font-extrabold text-brand-pink">$${item.price} MXN</span>
+                    </div>
+                `).join('');
+            } else {
+                resultsContainer.innerHTML = '<p class="text-slate-400 text-center py-4">No se encontraron productos coincidentes.</p>';
+            }
+        }
+
+        function filterProducts(category, btn) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(b => {
+                b.classList.remove('bg-brand-pink', 'text-white');
+                b.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            btn.classList.remove('bg-slate-100', 'text-slate-600');
+            btn.classList.add('bg-brand-pink', 'text-white');
+
+            const items = document.querySelectorAll('.product-card');
+            items.forEach(item => {
+                if (category === 'todos' || item.classList.contains(category)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function filterBranches() {
+            const query = document.getElementById('branchSearch').value.toLowerCase();
+            const cards = document.querySelectorAll('.branch-card');
+            
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                if(text.includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function openBranchDetails(name) {
+            document.getElementById('branchModalName').innerText = 'Sucursal ' + name;
+            document.getElementById('branchModal').classList.remove('hidden');
+        }
+
+        function closeBranchModal() {
+            document.getElementById('branchModal').classList.add('hidden');
+        }
+
+        function openQuoteModal() {
+            showToast("Redirigiendo a atención inmediata por WhatsApp...");
+            setTimeout(() => {
+                window.open('https://api.whatsapp.com/send?text=Hola%20La%20Milagrosa,%20quisiera%20cotizar%20una%20lista', '_blank');
+            }, 800);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function handleSubscribe(e) {
+            e.preventDefault();
+            showToast("¡Gracias por suscribirte! Te enviamos un cupón del 10% OFF.");
+            e.target.reset();
+        }
+
+        function processOrder() {
+            closeCheckoutModal();
+            showToast("¡Pedido recibido! Un asesor de La Milagrosa te contactará.");
+        }
+    </script>
+</body>
+</html>
